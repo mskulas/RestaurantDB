@@ -1,0 +1,72 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE "Restaurants" (
+  "id" int NOT NULL PRIMARY KEY,
+  "location" varchar(50) NOT NULL CHECK (length("location") <= 50)
+);
+
+CREATE TABLE "Ingredients" (
+  "id" int NOT NULL PRIMARY KEY,
+  "name" varchar(50) NOT NULL CHECK (length("name") <= 50)
+);
+
+CREATE TABLE "Suppliers" (
+  "id" int NOT NULL PRIMARY KEY,
+  "name" varchar(50) NOT NULL CHECK (length("name") <= 50),
+  "location" varchar(50) NOT NULL CHECK (length("location") <= 50)
+);
+
+CREATE TABLE "Inventory" (
+  "id" int NOT NULL PRIMARY KEY,
+  "restaurantID" int NOT NULL,
+  "ingredientID" int NOT NULL,
+  "supplierID" int NOT NULL,
+  "quantity" int NOT NULL,
+  "unit" varchar(10) NOT NULL CHECK (length("unit") <= 10),
+  "price" numeric(10,2) NOT NULL,
+  FOREIGN KEY ("restaurantID") REFERENCES "Restaurants" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("ingredientID") REFERENCES "Ingredients" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("supplierID") REFERENCES "Suppliers" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);
+
+CREATE TABLE "Recipes" (
+  "id" int NOT NULL PRIMARY KEY,
+  "name" varchar(50) NOT NULL CHECK (length("name") <= 50)
+);
+
+CREATE TABLE "IngredientUsage" (
+  "id" int NOT NULL PRIMARY KEY,
+  "recipeID" int NOT NULL,
+  "ingredientID" int NOT NULL,
+  "quantity" int NOT NULL,
+  "unit" varchar(10) NOT NULL CHECK (length("unit") <= 10),
+  FOREIGN KEY ("recipeID") REFERENCES "Recipes" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("ingredientID") REFERENCES "Ingredients" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);
+
+CREATE TABLE "MenuItems" (
+  "id" int NOT NULL PRIMARY KEY,
+  "recipeID" int NOT NULL,
+  "price" numeric(10,2) NOT NULL,
+  "restaurantID" int NOT NULL,
+  FOREIGN KEY ("recipeID") REFERENCES "Recipes" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("restaurantID") REFERENCES "Restaurants" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);
+
+CREATE TABLE "Employees" (
+  "id" int NOT NULL PRIMARY KEY,
+  "restaurantID" int NOT NULL,
+  "name" varchar(50) NOT NULL CHECK (length("name") <= 50),
+  "role" varchar(50) NOT NULL CHECK (length("role") <= 50),
+  FOREIGN KEY ("restaurantID") REFERENCES "Restaurants" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);
+
+CREATE TABLE "DishesMade" (
+  "id" int NOT NULL PRIMARY KEY,
+  "restaurantID" int NOT NULL,
+  "menuItemID" int NOT NULL,
+  "date" date NOT NULL,
+  "customerName" varchar(50) CHECK ("customerName" IS NULL OR length("customerName") <= 50),
+  FOREIGN KEY ("restaurantID") REFERENCES "Restaurants" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("menuItemID") REFERENCES "MenuItems" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);

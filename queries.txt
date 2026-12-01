@@ -29,6 +29,25 @@ CREATE TABLE "Inventory" (
   FOREIGN KEY ("supplierID") REFERENCES "Suppliers" ("id") DEFERRABLE INITIALLY IMMEDIATE
 );
 
+CREATE TABLE "SupplierIngredients" (
+  "supplierID" int NOT NULL,
+  "ingredientID" int NOT NULL,
+  "unit" varchar(10) NOT NULL CHECK (length("unit") <= 10),
+  "price" numeric(10,2) NOT NULL,
+  PRIMARY KEY ("supplierID", "ingredientID"),
+  FOREIGN KEY ("supplierID") REFERENCES "Suppliers" ("id") DEFERRABLE INITIALLY IMMEDIATE,
+  FOREIGN KEY ("ingredientID") REFERENCES "Ingredients" ("id") DEFERRABLE INITIALLY IMMEDIATE
+);
+
+CREATE TABLE "LegacyInventoryPrices" (
+  "inventoryID" int NOT NULL PRIMARY KEY,
+  "restaurantID" int NOT NULL,
+  "ingredientID" int NOT NULL,
+  "supplierID" int NOT NULL,
+  "unit" varchar(10) NOT NULL CHECK (length("unit") <= 10),
+  "price" numeric(10,2) NOT NULL
+);
+
 CREATE TABLE "Recipes" (
   "id" int NOT NULL PRIMARY KEY,
   "name" varchar(50) NOT NULL CHECK (length("name") <= 50)

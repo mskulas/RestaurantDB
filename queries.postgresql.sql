@@ -24,6 +24,23 @@ CREATE TABLE "Inventory" (
   "price" numeric(10,2) NOT NULL
 );
 
+CREATE TABLE "SupplierIngredients" (
+  "supplierID" int NOT NULL REFERENCES "Suppliers" ("id"),
+  "ingredientID" int NOT NULL REFERENCES "Ingredients" ("id"),
+  "unit" varchar(10) NOT NULL,
+  "price" numeric(10,2) NOT NULL,
+  PRIMARY KEY ("supplierID", "ingredientID")
+);
+
+CREATE TABLE "LegacyInventoryPrices" (
+  "inventoryID" int PRIMARY KEY,
+  "restaurantID" int NOT NULL,
+  "ingredientID" int NOT NULL,
+  "supplierID" int NOT NULL,
+  "unit" varchar(10) NOT NULL,
+  "price" numeric(10,2) NOT NULL
+);
+
 CREATE TABLE "Recipes" (
   "id" int PRIMARY KEY,
   "name" varchar(50) NOT NULL
